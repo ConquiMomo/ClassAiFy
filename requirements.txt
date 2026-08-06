@@ -1,3 +1,5 @@
+streamlit #frontend
+
 # Utilities
 numpy
 pandas
@@ -14,7 +16,6 @@ bcrypt  #gives hashing method
 segno #url to QR code
 pillow #preprocessing image
 
-streamlit #frontend
 
 librosa #modify manipulate edit load audio files specifically
 resemblyzer #creates embeddings of audio

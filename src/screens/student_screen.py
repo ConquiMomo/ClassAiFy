@@ -146,7 +146,7 @@ def student_screen():
             new_name = st.text_input("Enter your name", placeholder='E.g. Hamza Rizvi')
 
             st.subheader('Optional : Voice Enrollment')
-            st.info("Enroll your for voice only attendance")
+            st.info("Enroll for Voice Attendance")
 
             audio_data = None
 
