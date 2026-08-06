@@ -35,11 +35,10 @@ def style_background_dashboard():
 
 
 def style_base_layout():
-    # asdasd
     st.markdown("""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
 
          /* Hide Top Bar of streamlit */
@@ -53,22 +52,25 @@ def style_base_layout():
             }
 
             h1 {
-                font-family: 'Climate Crisis', sans-serif !important;
+                font-family: 'PT Serif', serif !important;
+                font-weight: 700 !important;
                 font-size: 3.5rem !important;
-                line-height:1.1 1important;
+                line-height: 1.1 !important;
                 margin-bottom:0rem !important;
+                letter-spacing: -0.5px !important;
             }
 
 
             h2 {
-                font-family: 'Climate Crisis', sans-serif !important;
+                font-family: 'PT Serif', serif !important;
+                font-weight: 700 !important;
                 font-size: 2rem !important;
                 line-height:0.9 !important;
                 margin-bottom:0rem !important;
             }
 
             h3, h4, p {
-                font-family: 'Outfit', sans-serif;    
+                font-family: 'Inter', sans-serif;    
             }
 
 
