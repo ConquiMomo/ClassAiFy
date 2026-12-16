@@ -68,7 +68,7 @@ def teacher_dashboard():
 
     with tab3:
         type3 = "primary" if st.session_state.current_teacher_tab == 'attendance_records' else "tertiary"
-        if st.button('Attendance Records', type=type3, width='stretch', icon=':material/cards_stack:'):
+        if st.button('Attendance Records', type=type3, width='stretch', icon=':material/assignment:'):
             st.session_state.current_teacher_tab = 'attendance_records'
             st.rerun()
 
@@ -188,12 +188,10 @@ def teacher_tab_manage_subjects():
     col1, col2 = st.columns(2)
     with col1:
         st.header('Manage Subjects', width='stretch')
-
     with col2:
         if st.button('Create New Subject', width='stretch'):
             create_subject_dialog(teacher_id)
 
-    # LIST all SUBJECTS
     subjects = get_teacher_subjects(teacher_id)
     if subjects:
         for sub in subjects:
@@ -202,18 +200,22 @@ def teacher_tab_manage_subjects():
                 ("🕰️", "Classes", sub['total_classes']),
             ]
 
-        def share_btn():
-            if st.button(f"Share Code: {sub['name']}", key=f"share_{sub['subject_code']}", icon=":material/share:"):
-                share_subject_dialog(sub['name'], sub['subject_code'])
-            st.space()
+            def make_share_btn(sub=sub):          # capture sub via default arg
+                def share_btn():
+                    if st.button(f"Share Code: {sub['name']}",
+                                 key=f"share_{sub['subject_code']}_{sub['section']}",
+                                 icon=":material/share:"):
+                        share_subject_dialog(sub['name'], sub['subject_code'])
+                    st.space()
+                return share_btn
 
-        subject_card(
-            name=sub['name'],
-            code=sub['subject_code'],
-            section=sub['section'],
-            stats=stats,
-            footer_callback=share_btn
-        )
+            subject_card(
+                name=sub['name'],
+                code=sub['subject_code'],
+                section=sub['section'],
+                stats=stats,
+                footer_callback=make_share_btn()
+            )
     else:
         st.info("NO SUBJECTS FOUND. CREATE ONE ABOVE")
 
@@ -292,7 +294,7 @@ def teacher_screen_login():
     st.space()
     st.space()
 
-    teacher_username = st.text_input("Enter username", placeholder='ananyaroy')
+    teacher_username = st.text_input("Enter username", placeholder='mohitmehra')
 
     teacher_pass = st.text_input("Enter password", type='password', placeholder="Enter password")
 
@@ -346,9 +348,9 @@ def teacher_screen_register():
     st.space()
     st.space()
 
-    teacher_username = st.text_input("Enter username", placeholder='ayushanand')
+    teacher_username = st.text_input("Enter username", placeholder='mohitmehra')
 
-    teacher_name = st.text_input("Enter name", placeholder='Ayush Anand')
+    teacher_name = st.text_input("Enter name", placeholder='Mohit Mehra')
 
     teacher_pass = st.text_input("Enter password", type='password', placeholder="Enter password")
 
