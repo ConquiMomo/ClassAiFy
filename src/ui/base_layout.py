@@ -13,7 +13,15 @@ def style_background_home():
                     background-color:#E0E3FF !important;
                     padding:2.5rem !important;
                     border-radius: 5rem !important;
+                    color: #1e293b !important;
                     }
+
+                .stApp div[data-testid="stColumn"] h1,
+                .stApp div[data-testid="stColumn"] h2,
+                .stApp div[data-testid="stColumn"] h3,
+                .stApp div[data-testid="stColumn"] h4 {
+                    color: #1e293b !important;
+                }
         </style>  
 
                 """
@@ -26,6 +34,15 @@ def style_background_dashboard():
 
                 .stApp {
                     background: #E0E3FF !important;
+                    color: #1e293b !important;
+                }
+
+                [data-testid="stHeadingWithActionElements"] h1,
+                [data-testid="stHeadingWithActionElements"] h2,
+                [data-testid="stHeadingWithActionElements"] h3,
+                [data-testid="stHeadingWithActionElements"] h4,
+                [data-testid="stWidgetLabel"] p {
+                    color: #1e293b !important;
                 }
 
         </style>  
@@ -100,6 +117,10 @@ def style_base_layout():
                 border: none !important;
                 transition: transform 0.25s ease-in-out !important;
                 }
+
+            button, button p, button span {
+                color: white !important;
+            }
 
             button:hover{
                 transform :scale(1.05)}
